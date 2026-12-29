@@ -40,12 +40,13 @@ section; the rest go in the grid. `era` and `dino` are just decorative labels.
 
 `src/scene/` is the 3D hero:
 
-- `Sky.tsx` projects a Poly Haven HDRI (`public/hdri/`) onto a dome with a flattened floor, so
-  the photo's own ground sits under the animals; the same HDRI lights everything (`Environment`).
+- `Sky.tsx` projects a Poly Haven jungle HDRI (`public/hdri/`) onto a dome with a flattened floor,
+  so the photo's own clearing sits under the animals; the same HDRI lights everything (`Environment`).
 - `Ground.tsx` is a scanned sandy-gravel plane that receives the shadows; `Plants.tsx` scatters
   scanned ferns and shrubs, keeping clear of the animals and camera spots.
 - `Cast.tsx` loads the four Grab3D dinosaurs (`public/models/`, Draco-compressed with WebP
-  textures). They do not have rigs; they only breathe. `Pteranodons.tsx` flies three rigged
+  textures), tinted towards a film palette. They do not have rigs; they only breathe. Each one
+  has an invisible click box: hovering shows its project, clicking opens that tour station. `Pteranodons.tsx` flies three rigged
   pteranodons in slow circles.
 - `tour.ts` is the data: where each animal stands and the camera framing of every station
   (overview, then T. rex → SwiftRide, Triceratops → CivicX, Velociraptor → Local RAG,

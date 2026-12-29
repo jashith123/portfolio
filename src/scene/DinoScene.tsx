@@ -3,7 +3,9 @@ import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
 import { CameraRig } from './CameraRig'
-import { STATIONS } from './tour'
+import { STATIONS, type Animal } from './tour'
+
+type AnimalId = Animal['id']
 import { Cast } from './Cast'
 import { Pteranodons } from './Pteranodons'
 import { Ground } from './Ground'
@@ -22,17 +24,19 @@ export interface DinoSceneProps {
   explore: boolean
   /** tour station index (0 = overview) */
   station: number
+  /** a dinosaur was clicked */
+  onPick?: (id: AnimalId) => void
 }
 
-export const HDRI = '/hdri/dikhololo_sunset_2k.hdr'
+export const HDRI = '/hdri/lush_dirt_path_2k.hdr'
 
-/** Low sun from behind the animals, so they are rim-lit and throw long shadows towards the camera. */
+/** Sun breaking through the canopy from behind-left: rim light and long shadows towards the camera. */
 function Sun() {
   return (
     <directionalLight
-      position={[-34, 16, -26]}
-      intensity={3.2}
-      color="#ffc98a"
+      position={[-26, 30, -18]}
+      intensity={2.6}
+      color="#ffe2bd"
       castShadow
       shadow-mapSize={[2048, 2048]}
       shadow-camera-left={-32}
@@ -47,16 +51,16 @@ function Sun() {
   )
 }
 
-/** Soft warm fill from the camera side so the skins are not lost in their own shadow. */
+/** Soft green-tinted fill from the camera side, like bounce off the foliage. */
 function Fill() {
-  return <directionalLight position={[18, 10, 30]} intensity={0.9} color="#ffd9b0" />
+  return <directionalLight position={[18, 10, 30]} intensity={0.7} color="#dfe8d0" />
 }
 
 /**
  * The hero scene: scanned sky, scanned ground and plants, and photoreal dinosaur models
  * (see CREDITS.md for every source and licence).
  */
-export default function DinoScene({ animate, active, ready, explore, station }: DinoSceneProps) {
+export default function DinoScene({ animate, active, ready, explore, station, onPick }: DinoSceneProps) {
   const phone = typeof window !== 'undefined' && window.innerWidth < 720
   return (
     <Canvas
@@ -70,23 +74,23 @@ export default function DinoScene({ animate, active, ready, explore, station }: 
         powerPreference: 'high-performance',
         stencil: false,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.15,
+        toneMappingExposure: 1.1,
       }}
       camera={{ fov: 38, near: 0.2, far: 500, position: STATIONS[0].camera.position }}
     >
       <Suspense fallback={null}>
         {/* the sky photo lights everything and is projected onto a far ground dome */}
-        <Environment files={HDRI} environmentIntensity={1.05} />
-        <Sky file={HDRI} height={14} radius={150} scale={240} />
+        <Environment files={HDRI} environmentIntensity={1.0} />
+        <Sky file={HDRI} height={7} radius={60} scale={140} />
         <Sun />
         <Fill />
         <Ground />
         <Plants />
-        <Cast animate={animate} />
+        <Cast animate={animate} onPick={onPick} station={station} />
         <Pteranodons animate={animate} />
         <Effects />
       </Suspense>
-      <fogExp2 attach="fog" args={['#cdb493', 0.0045]} />
+      <fogExp2 attach="fog" args={['#a9b59a', 0.007]} />
       <CameraRig animate={animate} explore={explore} station={station} />
     </Canvas>
   )

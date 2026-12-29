@@ -18,7 +18,7 @@ Grab3D states that its models start as AI-generated drafts corrected by hand in 
 
 ## Sky and ground
 
-- `public/hdri/dikhololo_sunset_*.hdr`: "Dikhololo Sunset" HDRI by Greg Zaal, Poly Haven, CC0.
+- `public/hdri/lush_dirt_path_2k.hdr`: "Lush Dirt Path" HDRI, Poly Haven, CC0 (jungle clearing used as sky, background and light).
 - `public/textures/sand_*.webp`: "Sandy Gravel 02" texture set, Poly Haven, CC0 (resized to WebP).
 
 ## Code and fonts

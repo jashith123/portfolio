@@ -1306,3 +1306,89 @@ button {
     top: 76px;
   }
 }
+
+/* ---- dinosaur hover label ---- */
+.dino-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 14, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3efe4;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transform: translateY(-6px);
+}
+.dino-label small {
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber, #f08a2c);
+}
+
+/* ---- gallery: never crop a screenshot ---- */
+.gallery-main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+}
+.gallery-main .gallery-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) brightness(0.5) saturate(0.8);
+  transform: scale(1.2);
+}
+.gallery-main .gallery-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.gallery-main:hover .gallery-img {
+  transform: scale(1.02);
+}
+.project-card .gallery {
+  min-height: 0;
+  max-height: none;
+}
+.project-card .gallery-main {
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+}
+.project-card .gallery-main .gallery-img {
+  object-position: center;
+}
+
+/* gallery: keep a 16:10 picture centred in a tall card instead of stretching it */
+.gallery {
+  overflow: hidden;
+  justify-content: center;
+}
+.gallery-main {
+  flex: 0 0 auto;
+  margin: auto 0;
+  width: 100%;
+}
+.gallery-thumbs {
+  flex: 0 0 auto;
+}
+.gallery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #101914, #0b100d);
+}
+.gallery-main,
+.gallery-thumbs {
+  position: relative;
+}

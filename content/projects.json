@@ -31,23 +31,27 @@
     "images": [
       {
         "src": "/screenshots/swiftride-routes.webp",
-        "alt": "SwiftRide: choosing between route alternatives, the fare follows the kilometres"
+        "alt": "Route choice in Chandigarh: fastest, shortest and least-traffic routes with fares and traffic tags"
       },
       {
-        "src": "/screenshots/swiftride-driver-offer.webp",
-        "alt": "SwiftRide driver offer with a 20-second countdown"
+        "src": "/screenshots/swiftride-stops.webp",
+        "alt": "Phone view: a stop and a via point added to the route by dragging it"
       },
       {
-        "src": "/screenshots/swiftride-mobile.webp",
-        "alt": "SwiftRide phone layout with a full-screen map and bottom sheet"
+        "src": "/screenshots/swiftride-share.webp",
+        "alt": "Public live trip-share page following the driver on the map"
       },
       {
-        "src": "/screenshots/swiftride-admin.webp",
-        "alt": "SwiftRide admin dashboard"
+        "src": "/screenshots/swiftride-driver-pin.webp",
+        "alt": "Rider screen while the driver is on the way: trip PIN, chat, call and SOS"
+      },
+      {
+        "src": "/screenshots/swiftride-owner-books.webp",
+        "alt": "Owner books: profit, cash held, owed to drivers and riders, per-driver settlement"
       },
       {
         "src": "/screenshots/swiftride-wallet.webp",
-        "alt": "SwiftRide wallet with signed history"
+        "alt": "Rider wallet with top-ups and ride history"
       }
     ],
     "era": "Cretaceous",

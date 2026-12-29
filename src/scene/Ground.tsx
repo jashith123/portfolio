@@ -9,7 +9,7 @@ const MAPS = {
   roughnessMap: '/textures/sand_arm.webp',
 }
 const SIZE = 150
-const REPEAT = 30
+const REPEAT = 34
 
 /** Radial fade so the scanned mud blends into the sky photo's ground far from the camera. */
 function useRadialAlpha() {
@@ -19,7 +19,8 @@ function useRadialAlpha() {
     const ctx = c.getContext('2d')!
     const g = ctx.createRadialGradient(256, 256, 60, 256, 256, 256)
     g.addColorStop(0, '#fff')
-    g.addColorStop(0.55, '#fff')
+    g.addColorStop(0.32, '#fff')
+    g.addColorStop(0.5, '#000')
     g.addColorStop(1, '#000')
     ctx.fillStyle = g
     ctx.fillRect(0, 0, 512, 512)

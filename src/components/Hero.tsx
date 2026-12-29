@@ -147,7 +147,14 @@ export function Hero() {
         {webgl === true && (
           <SceneBoundary fallback={null}>
             <Suspense fallback={null}>
-              <DinoScene animate={!reduce} active={onScreen || explore} ready={ready} explore={explore} station={station} />
+              <DinoScene
+                animate={!reduce}
+                active={onScreen || explore}
+                ready={ready}
+                explore={explore}
+                station={station}
+                onPick={(id) => go(STATIONS.findIndex((s) => s.animal === id))}
+              />
             </Suspense>
           </SceneBoundary>
         )}

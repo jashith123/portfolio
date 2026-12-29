@@ -18,7 +18,8 @@ function Gallery({ project }: { project: Project }) {
   return (
     <div className="gallery">
       <a href={cur.src} target="_blank" rel="noreferrer" className="gallery-main" aria-label={`Open screenshot: ${cur.alt}`}>
-        <img src={cur.src} alt={cur.alt} loading="lazy" decoding="async" />
+        <img className="gallery-bg" src={cur.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <img className="gallery-img" src={cur.src} alt={cur.alt} loading="lazy" decoding="async" />
       </a>
       {imgs.length > 1 && (
         <div className="gallery-thumbs" role="tablist" aria-label={`${project.name} screenshots`}>

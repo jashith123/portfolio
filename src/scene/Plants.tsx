@@ -51,8 +51,8 @@ export function Plants() {
     prepareModel(fern.scene, 0.8)
     prepareModel(shrub.scene, 0.8)
   }, [fern.scene, shrub.scene])
-  const ferns = useMemo(() => scatter(11, 70, 0.9, 1.9), [])
-  const shrubs = useMemo(() => scatter(23, 22, 0.9, 1.6), [])
+  const ferns = useMemo(() => scatter(11, 110, 1.0, 2.2), [])
+  const shrubs = useMemo(() => scatter(23, 34, 1.0, 1.8), [])
   return (
     <group>
       {ferns.map((s, i) => (

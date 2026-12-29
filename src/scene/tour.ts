@@ -13,6 +13,10 @@ export interface Animal {
   breath: { period: number; amp: number }
   /** keep-out radius for plants */
   clear: number
+  /** bounding box width, height, length in metres (click target) */
+  size: [number, number, number]
+  /** colour multiplier that pulls the skin towards the film palette */
+  tint: string
 }
 
 export interface Station {
@@ -38,6 +42,8 @@ export const ANIMALS: Animal[] = [
     heading: yaw(-0.6, 0.8),
     breath: { period: 6.2, amp: 0.004 },
     clear: 7,
+    size: [2.9, 6.2, 12],
+    tint: '#b8bfb6',
   },
   {
     id: 'triceratops',
@@ -47,6 +53,8 @@ export const ANIMALS: Animal[] = [
     heading: yaw(0.7, 0.71),
     breath: { period: 4.6, amp: 0.005 },
     clear: 5,
+    size: [2.9, 4.1, 8.5],
+    tint: '#cfd0c8',
   },
   {
     id: 'raptor',
@@ -56,6 +64,8 @@ export const ANIMALS: Animal[] = [
     heading: yaw(-0.5, 0.87),
     breath: { period: 2.3, amp: 0.01 },
     clear: 1.6,
+    size: [0.6, 1.1, 1.8],
+    tint: '#d8d2c6',
   },
   {
     id: 'brachio',
@@ -65,6 +75,8 @@ export const ANIMALS: Animal[] = [
     heading: yaw(0.9, 0.44),
     breath: { period: 8.5, amp: 0.003 },
     clear: 8,
+    size: [3.1, 12, 13.4],
+    tint: '#cfcdc2',
   },
 ]
 
