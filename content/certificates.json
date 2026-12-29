@@ -1,0 +1,29 @@
+[
+  {
+    "id": "aisoc-2026",
+    "title": "AISoC Internship Program 2026: Certificate of Participation",
+    "issuer": "Design Innovation Centre, Panjab University (with EEI Hub, PU Incubation Centre, UIET, IIC and <p>club)",
+    "date": "1 June - 30 July 2026",
+    "detail": "Successful completion of the project undertaken during the internship: AI-Powered Smart Solid Waste Management System. Signed by Prof. Naveen Aggarwal (DIC Coordinator) and Dr. Raj Kumari (Faculty Coordinator).",
+    "image": "/certificates/aisoc-2026.webp",
+    "file": "/certificates/aisoc-2026.webp"
+  },
+  {
+    "id": "codealpha-ml-2026",
+    "title": "CodeAlpha Virtual Internship Program: Machine Learning",
+    "issuer": "CodeAlpha",
+    "date": "10 June - 10 July 2026 (issued 11 July 2026)",
+    "detail": "Certificate of completion, ID CA/DF1/139457, plus a letter of recommendation from CodeAlpha.",
+    "image": "/certificates/codealpha-ml-2026.webp",
+    "file": "/certificates/codealpha-ml-2026.webp"
+  },
+  {
+    "id": "be10x-2026",
+    "title": "AI Tools & ChatGPT Workshop",
+    "issuer": "be10x",
+    "date": "May 2026",
+    "detail": "AI-assisted coding and debugging, AI data analysis and workflow automation.",
+    "image": null,
+    "file": null
+  }
+]

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "swiftride",
+    "name": "SwiftRide",
+    "tagline": "Ride-hailing platform: web app, installable PWA and signed Android app",
+    "period": "Sep 2026 - present",
+    "featured": true,
+    "description": "A ride-hailing app built from scratch for three roles (rider, driver, owner/admin). The customer picks the route: alternatives, custom via points and draggable pins are drawn on OpenStreetMap and the fare follows the kilometres of that exact route. Drivers are dispatched in distance waves with a 20-second offer countdown, and every rupee moves through a ledger.",
+    "highlights": [
+      "Route choice with alternatives, via points and traffic tags; per-km fares for 5 vehicle classes; visible surge pricing and promo codes",
+      "Live tracking with real road ETA, in-app chat and WebRTC voice calls, trip PIN, SOS alerts and a public live trip-share page",
+      "Rider and driver wallets, 10% commission, cash settlement with two-step confirmation, payouts, cancellation fees carried forward, owner dashboard with profit",
+      "JWT sessions, phone OTP at signup and password reset, rate limiting, driver document approval, admin panel with surge zones",
+      "55 automated tests, Playwright end-to-end checks, signed Android APK (Capacitor), iPhone-installable PWA, Docker and Render / Fly deployment configs"
+    ],
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Leaflet",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "SQLite",
+      "WebRTC",
+      "Capacitor",
+      "Docker"
+    ],
+    "repo": "https://github.com/jashith123/uber_clone",
+    "live": null,
+    "images": [
+      {
+        "src": "/screenshots/swiftride-routes.webp",
+        "alt": "SwiftRide: choosing between route alternatives, the fare follows the kilometres"
+      },
+      {
+        "src": "/screenshots/swiftride-driver-offer.webp",
+        "alt": "SwiftRide driver offer with a 20-second countdown"
+      },
+      {
+        "src": "/screenshots/swiftride-mobile.webp",
+        "alt": "SwiftRide phone layout with a full-screen map and bottom sheet"
+      },
+      {
+        "src": "/screenshots/swiftride-admin.webp",
+        "alt": "SwiftRide admin dashboard"
+      },
+      {
+        "src": "/screenshots/swiftride-wallet.webp",
+        "alt": "SwiftRide wallet with signed history"
+      }
+    ],
+    "era": "Cretaceous",
+    "dino": "T. rex"
+  },
+  {
+    "id": "civicx",
+    "name": "CivicX: AI-Powered Smart Solid Waste Management",
+    "tagline": "Citizen reporting app, municipal website and detection server (AISOC 2026, deployed)",
+    "period": "Jun - Jul 2026",
+    "featured": true,
+    "description": "Built during the AISOC 2026 internship at Panjab University's Design Innovation Centre. Citizens photograph waste, the app tags it with GPS and submits a report; a YOLOv11 detector confirms garbage with bounding boxes and a confidence score, and the municipal dashboard tracks each report from pending to resolved.",
+    "highlights": [
+      "Citizen app (React Native, Expo): sign-in with email verification, camera or gallery upload, automatic GPS tagging, report history with status and detection confidence",
+      "Website and API deployed on Vercel as the system of record: accepts reports, runs detection, stores images on Cloudinary and data in PostgreSQL, serves each citizen their own feed; hosted HuggingFace inference",
+      "FastAPI server (routers, services, SQL models, MySQL) running YOLOv11 locally with annotated outputs",
+      "Trained the YOLOv11 model on real citizen uploads (PyTorch, CUDA 12.1) and ran error analysis"
+    ],
+    "stack": [
+      "React Native (Expo)",
+      "FastAPI",
+      "PyTorch / YOLOv11",
+      "Firebase Auth",
+      "Cloudinary",
+      "PostgreSQL",
+      "MySQL",
+      "Vercel",
+      "HuggingFace"
+    ],
+    "repo": "https://github.com/jashith123/smart-solid-waste-management",
+    "live": "https://waste-detection-nexty.vercel.app",
+    "images": [
+      {
+        "src": "/screenshots/civicx-app.webp",
+        "alt": "CivicX citizen app: submit a report and the list of my reports with AI confidence"
+      },
+      {
+        "src": "/screenshots/civicx-app-2.webp",
+        "alt": "CivicX citizen app: home screen and a resolved report's details with detection confidence and location"
+      }
+    ],
+    "era": "Jurassic",
+    "dino": "Triceratops"
+  },
+  {
+    "id": "local-rag",
+    "name": "Local RAG",
+    "tagline": "Private document question-answering that never leaves the laptop",
+    "period": "2026",
+    "featured": false,
+    "description": "Upload PDFs and ask questions; answers cite the page they came from. Hybrid retrieval (vector + BM25 fused by reciprocal rank) with cross-encoder reranking, streamed answers from a local Ollama model and an evaluation script that reports recall@k and MRR per configuration (hybrid + rerank reached recall@1 of 100% on the golden set).",
+    "highlights": [
+      "Hybrid retrieval: Qdrant vectors + BM25, reciprocal rank fusion, cross-encoder reranker",
+      "Query rewriting for follow-up questions, streamed answers with citations",
+      "Evaluation script with a golden set: recall@1 / @3 / @5 and MRR per configuration"
+    ],
+    "stack": [
+      "FastAPI",
+      "Next.js 16",
+      "React 19",
+      "Tailwind",
+      "Qdrant",
+      "sentence-transformers",
+      "Ollama"
+    ],
+    "repo": "https://github.com/jashith123/local-rag",
+    "live": null,
+    "images": [
+      {
+        "src": "/screenshots/local-rag-search.webp",
+        "alt": "Local RAG search results showing hybrid retrieval and reranker scores"
+      },
+      {
+        "src": "/screenshots/local-rag-chat.webp",
+        "alt": "Local RAG chat with citations and a rewritten follow-up question"
+      }
+    ],
+    "era": "Triassic",
+    "dino": "Velociraptor"
+  },
+  {
+    "id": "disease-prediction",
+    "name": "Disease Prediction from Medical Data",
+    "tagline": "Breast Cancer Wisconsin classifier with a live diagnosis demo",
+    "period": "Jun - Jul 2026",
+    "featured": false,
+    "description": "CodeAlpha ML internship task. Logistic Regression, Random Forest and SVM compared on 569 patients and 30 tumour-cell features with precision, recall, F1, ROC-AUC and 5-fold cross-validation. Best model: Logistic Regression with F1 0.989 and ROC-AUC 0.998. A Flask demo lets you load a real patient or drag sliders for a live malignant / benign prediction.",
+    "highlights": [
+      "F1 0.989, ROC-AUC 0.998 (Logistic Regression)",
+      "ROC curves, confusion matrices and feature importances",
+      "Interactive Flask web demo"
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Flask",
+      "Matplotlib"
+    ],
+    "repo": "https://github.com/jashith123/CodeAlpha_DiseasePrediction",
+    "live": null,
+    "images": [
+      {
+        "src": "/screenshots/disease-prediction.webp",
+        "alt": "Disease prediction demo with sliders for each measurement"
+      }
+    ],
+    "era": "Jurassic",
+    "dino": "Stegosaurus"
+  },
+  {
+    "id": "handwritten",
+    "name": "Handwritten Character Recognition",
+    "tagline": "Draw a digit or capital letter and the network reads it in real time",
+    "period": "Jun - Jul 2026",
+    "featured": false,
+    "description": "CodeAlpha ML internship task. 36-class recognition (0-9 and A-Z) on EMNIST Balanced. Logistic Regression, Random Forest and an MLP compared offline; the live demo uses an MLP trained on the full ~100k images and reaches 88.3% test accuracy on characters drawn on a browser canvas.",
+    "highlights": [
+      "36 classes on ~100k EMNIST images, 88.3% test accuracy",
+      "Browser canvas demo with live prediction",
+      "Per-class metrics and a 36x36 confusion matrix"
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Flask",
+      "NumPy"
+    ],
+    "repo": "https://github.com/jashith123/CodeAlpha_HandwrittenCharacterRecognition",
+    "live": null,
+    "images": [
+      {
+        "src": "/screenshots/handwritten.webp",
+        "alt": "Handwritten character recognition demo with a drawing canvas"
+      }
+    ],
+    "era": "Cretaceous",
+    "dino": "Pteranodon"
+  },
+  {
+    "id": "amazon-ml",
+    "name": "Amazon ML Challenge 2026: Business Entity Resolution",
+    "tagline": "Team pipeline for matching business entities across sources",
+    "period": "Sep 2026",
+    "featured": false,
+    "description": "Four-person team entry. An 11-stage pipeline: normalisation, candidate blocking, feature engineering, a two-phase LightGBM model with hard negatives and isotonic calibration, and an expected-F0.5 decision layer with exclusivity rules and vetoes. Shared schema contracts kept every member coding against the same column names.",
+    "highlights": [
+      "Two-phase LightGBM with hard negatives and isotonic calibration",
+      "Expected-F0.5 decision layer",
+      "Contract-checked CLIs and fixtures for every stage"
+    ],
+    "stack": [
+      "Python",
+      "LightGBM",
+      "Pandas",
+      "Parquet"
+    ],
+    "repo": "https://github.com/jashith123/amazon_ml",
+    "live": null,
+    "images": [],
+    "era": "Triassic",
+    "dino": "Brachiosaurus"
+  },
+  {
+    "id": "earlier-web",
+    "name": "Earlier web projects (2024 - 2025)",
+    "tagline": "Shoes shopping website and an attendance management system",
+    "period": "2024 - 2025",
+    "featured": false,
+    "description": "Shoes Shopping Website (PHP, MySQL, HTML, CSS, JS): e-commerce with authentication and database-backed product management. Attendance Management System (HTML, CSS, JS): team project with a responsive UI and attendance tracking.",
+    "highlights": [],
+    "stack": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "repo": "https://github.com/jashith123?tab=repositories",
+    "live": null,
+    "images": [],
+    "era": "Precambrian",
+    "dino": "Fossil"
+  }
+]

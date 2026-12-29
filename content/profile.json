@@ -1,0 +1,79 @@
+{
+  "name": "Jashith Narang",
+  "firstName": "Jashith",
+  "title": "Full-Stack Web & Mobile App Developer",
+  "subtitle": "Computer Science Engineering student, UIET Panjab University",
+  "pitch": "I build and ship complete products: React / TypeScript front-ends, Node.js and FastAPI back-ends, SQL databases, real-time APIs, Android and PWA packaging, automated tests and cloud deployment.",
+  "location": "Chandigarh, India",
+  "email": "jashithnarang09@gmail.com",
+  "github": "https://github.com/jashith123",
+  "githubUser": "jashith123",
+  "linkedin": "https://linkedin.com/in/jashith-narang-a83",
+  "resume": "/resume.pdf",
+  "avatar": "https://avatars.githubusercontent.com/u/69253800?v=4",
+  "about": [
+    "I am a third-year Computer Science Engineering student at UIET, Panjab University (B.E., expected May 2028), based in Chandigarh. I like taking an idea all the way from a blank folder to something people can install and use.",
+    "In 2026 I built SwiftRide, a production-style ride-hailing platform (web, PWA and a signed Android app) with three roles, a wallet and payments ledger, live tracking, in-app calls and 55 automated tests. During the AISOC 2026 internship at Panjab University's Design Innovation Centre I built the citizen app, website and inference server of a deployed smart waste-management system, and trained its YOLOv11 detector on real citizen uploads.",
+    "I also enjoy applied machine learning: medical-data classifiers with an F1 of 0.99, a browser canvas that reads handwritten characters, and a fully local retrieval-augmented question-answering app for private documents. I am interested in full-stack AI products, agentic systems and applied ML in healthcare."
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Computer Science",
+      "school": "UIET, Panjab University, Chandigarh",
+      "period": "2024 - May 2028 (expected)"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Web & app",
+      "items": ["React", "TypeScript", "Next.js", "Vite", "HTML", "CSS", "Tailwind", "React Native (Expo)", "Capacitor (Android)", "PWA", "Leaflet", "Socket.IO", "WebRTC", "three.js"]
+    },
+    {
+      "group": "Back-end & data",
+      "items": ["Node.js", "Express", "FastAPI", "Laravel / PHP", "REST APIs", "JWT auth", "OTP / SMS", "Rate limiting", "File uploads", "MySQL", "SQLite", "PostgreSQL", "Qdrant"]
+    },
+    {
+      "group": "AI / ML & data",
+      "items": ["PyTorch", "YOLOv11", "scikit-learn", "sentence-transformers", "RAG", "LightGBM", "NumPy", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Plotly", "Dash"]
+    },
+    {
+      "group": "Tools & languages",
+      "items": ["Git", "GitHub", "Docker", "Playwright", "node:test", "Render / Fly.io", "Vercel", "Android Studio", "CUDA", "Python", "JavaScript / TypeScript", "C", "C++", "PHP", "SQL"]
+    }
+  ],
+  "experience": [
+    {
+      "role": "AI Intern, AISOC 2026",
+      "org": "Design Innovation Centre (DIC), Panjab University",
+      "period": "1 June - 30 July 2026",
+      "location": "Chandigarh",
+      "points": [
+        "Selected to build the AI-Powered Smart Solid Waste Management System: citizen reporting app, AI waste detection, GPS vehicle tracking, route optimisation and a municipal dashboard. The final app, website and server are deployed.",
+        "Built the citizen mobile app (React Native, Expo) and the FastAPI inference service used by both the app and the dashboard.",
+        "Trained the YOLOv11 detector (PyTorch, CUDA 12.1, RTX 3050) on real citizen uploads, ran error analysis and planned hard-example mining and a larger model.",
+        "Team of four (UIET CSE / IT / ECE students); project report submitted to DIC."
+      ]
+    },
+    {
+      "role": "Machine Learning Intern (virtual)",
+      "org": "CodeAlpha",
+      "period": "10 June - 10 July 2026",
+      "location": "Remote",
+      "points": [
+        "Disease Prediction on the Breast Cancer Wisconsin dataset (569 patients, 30 features): Logistic Regression, Random Forest and SVM compared with 5-fold cross-validation; best F1 0.989, ROC-AUC 0.998, with a live Flask demo.",
+        "Handwritten Character Recognition: 36-class digits and capital letters on about 100k EMNIST images, drawn on a browser canvas and read in real time (about 88% accuracy).",
+        "Completion certificate and letter of recommendation issued by CodeAlpha (ID CA/DF1/139457)."
+      ]
+    },
+    {
+      "role": "Team member, Amazon ML Challenge 2026",
+      "org": "Business entity-resolution pipeline",
+      "period": "2026",
+      "location": "Team of four",
+      "points": [
+        "Four-person team pipeline for matching business entities across sources: normalisation, blocking, feature engineering and a two-phase LightGBM model with hard negatives and isotonic calibration.",
+        "Shared schema contracts so every member coded against the same column names."
+      ]
+    }
+  ]
+}
