@@ -35,7 +35,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <p>
-          © {year} {profile.name}. Built with React, three.js and framer-motion. Every dinosaur on this page is made of spheres, cones and boxes.
+          © {year} {profile.name}. Built with React, three.js and framer-motion. Dinosaurs by Grab3D (CC0) and vinish.dev (CC BY 4.0); sky, ground and plants by Poly Haven (CC0).
         </p>
         <a href="#top">Back to the surface ↑</a>
       </div>

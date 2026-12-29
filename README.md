@@ -1,11 +1,12 @@
 # Jashith Narang · portfolio
 
-A single-page developer portfolio with a prehistoric theme: a procedurally built, animated 3D
-dinosaur scene in the hero (three.js via React Three Fiber), and sections for About, Skills,
-Projects, Experience, Certificates and Contact. Built with Vite + React + TypeScript and
-framer-motion. No Tailwind, no CMS: all content lives in three JSON files.
+A single-page developer portfolio with a prehistoric theme: a photoreal 3D valley in the hero
+(three.js via React Three Fiber) where a slow camera tour visits one dinosaur per project, plus
+a free "Explore in 3D" camera, and sections for About, Skills, Projects, Experience, Certificates
+and Contact. Built with Vite + React + TypeScript and framer-motion. No Tailwind, no CMS: all
+content lives in three JSON files.
 
-![Hero](docs/screenshot-hero.png)
+![Hero](docs/screenshot-hero.jpg)
 
 ## Run it
 
@@ -37,18 +38,30 @@ section; the rest go in the grid. `era` and `dino` are just decorative labels.
 
 ## The 3D scene
 
-`src/scene/` builds the whole landscape from primitives: terrain (`Terrain.tsx`), trees,
-ferns, rocks and bones (`Flora.tsx`), the walking T. rex (`Dino.tsx`), a distant sauropod and
-circling pterosaurs (`Critters.tsx`), the volcano with smoke and embers plus fireflies
-(`Volcano.tsx`) and the parallax camera (`CameraRig.tsx`). There are no downloaded models
-(see `CREDITS.md`).
+`src/scene/` is the 3D hero:
 
-- The scene is lazy-loaded, so the first paint is the plain page with a CSS/SVG "still" version
-  of the landscape. The same still version is used when WebGL is unavailable or the scene
-  throws.
-- `prefers-reduced-motion` turns off the walk cycle, the camera parallax and the UI motion;
-  the scene renders one still frame.
-- Rendering pauses when the hero scrolls out of view.
+- `Sky.tsx` projects a Poly Haven HDRI (`public/hdri/`) onto a dome with a flattened floor, so
+  the photo's own ground sits under the animals; the same HDRI lights everything (`Environment`).
+- `Ground.tsx` is a scanned sandy-gravel plane that receives the shadows; `Plants.tsx` scatters
+  scanned ferns and shrubs, keeping clear of the animals and camera spots.
+- `Cast.tsx` loads the four Grab3D dinosaurs (`public/models/`, Draco-compressed with WebP
+  textures). They do not have rigs; they only breathe. `Pteranodons.tsx` flies three rigged
+  pteranodons in slow circles.
+- `tour.ts` is the data: where each animal stands and the camera framing of every station
+  (overview, then T. rex → SwiftRide, Triceratops → CivicX, Velociraptor → Local RAG,
+  Brachiosaurus → Disease Prediction). `CameraRig.tsx` eases between stations, pushes in slowly,
+  and hands over to OrbitControls in explore mode (drag, scroll, W A S D, Esc).
+- `Effects.tsx` is the film finish: depth of field focused on the current station, bloom, ACES
+  tone mapping, grain, vignette, SMAA.
+- Assets total about 25 MB on first load; a progress bar shows in the corner and the canvas
+  fades in over the CSS/SVG still once everything is in. Sources and licences: `CREDITS.md`.
+  Raw downloads live in `assets-src/` (not committed); `npx gltf-transform optimize` produced
+  the files in `public/models/`.
+
+- The scene is lazy-loaded, so the first paint is the plain page with the still version of the
+  landscape. The same still is used when WebGL is unavailable or the scene throws.
+- `prefers-reduced-motion` turns off the breathing, the camera drift and the UI motion.
+- Rendering pauses when the hero scrolls out of view (unless explore mode is on).
 
 ## Deploy
 

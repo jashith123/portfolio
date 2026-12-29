@@ -89,7 +89,7 @@
         "alt": "CivicX citizen app: home screen and a resolved report's details with detection confidence and location"
       }
     ],
-    "era": "Jurassic",
+    "era": "Cretaceous",
     "dino": "Triceratops"
   },
   {
@@ -125,7 +125,7 @@
         "alt": "Local RAG chat with citations and a rewritten follow-up question"
       }
     ],
-    "era": "Triassic",
+    "era": "Cretaceous",
     "dino": "Velociraptor"
   },
   {
@@ -155,7 +155,7 @@
       }
     ],
     "era": "Jurassic",
-    "dino": "Stegosaurus"
+    "dino": "Brachiosaurus"
   },
   {
     "id": "handwritten",
@@ -207,8 +207,8 @@
     "repo": "https://github.com/jashith123/amazon_ml",
     "live": null,
     "images": [],
-    "era": "Triassic",
-    "dino": "Brachiosaurus"
+    "era": "Cretaceous",
+    "dino": "Pterosaur flock"
   },
   {
     "id": "earlier-web",

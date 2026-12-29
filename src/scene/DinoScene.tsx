@@ -1,83 +1,93 @@
+import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { Environment } from '@react-three/drei'
 import * as THREE from 'three'
-import { Stars } from '@react-three/drei'
 import { CameraRig } from './CameraRig'
-import { Dino } from './Dino'
-import { Sauropod, Pterosaurs } from './Critters'
-import { Bones, Conifers, Ferns, Palms, Rocks } from './Flora'
-import { Pond, Terrain } from './Terrain'
-import { Fireflies, Volcano } from './Volcano'
+import { STATIONS } from './tour'
+import { Cast } from './Cast'
+import { Pteranodons } from './Pteranodons'
+import { Ground } from './Ground'
+import { Plants } from './Plants'
+import { Effects } from './Effects'
+import { Sky } from './Sky'
 
 export interface DinoSceneProps {
   /** false = draw one still frame (reduced motion or scrolled away) */
   animate: boolean
   /** false = stop rendering entirely while the hero is off screen */
   active: boolean
-  onError?: () => void
+  /** adds a class once every asset is in so the canvas can fade over the still image */
+  ready: boolean
+  /** free camera: zoom, touch rotation and keyboard walking */
+  explore: boolean
+  /** tour station index (0 = overview) */
+  station: number
 }
 
-function Moon() {
+export const HDRI = '/hdri/dikhololo_sunset_2k.hdr'
+
+/** Low sun from behind the animals, so they are rim-lit and throw long shadows towards the camera. */
+function Sun() {
   return (
-    <group position={[26, 16, -42]}>
-      <mesh>
-        <sphereGeometry args={[3.2, 20, 16]} />
-        <meshStandardMaterial color="#e7e2cf" emissive="#cfd4ff" emissiveIntensity={0.9} roughness={1} />
-      </mesh>
-    </group>
+    <directionalLight
+      position={[-34, 16, -26]}
+      intensity={3.2}
+      color="#ffc98a"
+      castShadow
+      shadow-mapSize={[2048, 2048]}
+      shadow-camera-left={-32}
+      shadow-camera-right={32}
+      shadow-camera-top={32}
+      shadow-camera-bottom={-32}
+      shadow-camera-near={5}
+      shadow-camera-far={110}
+      shadow-bias={-0.0004}
+      shadow-normalBias={0.06}
+    />
   )
 }
 
+/** Soft warm fill from the camera side so the skins are not lost in their own shadow. */
+function Fill() {
+  return <directionalLight position={[18, 10, 30]} intensity={0.9} color="#ffd9b0" />
+}
+
 /**
- * The prehistoric hero scene. Everything in it is procedural (see CREDITS.md).
+ * The hero scene: scanned sky, scanned ground and plants, and photoreal dinosaur models
+ * (see CREDITS.md for every source and licence).
  */
-export default function DinoScene({ animate, active }: DinoSceneProps) {
+export default function DinoScene({ animate, active, ready, explore, station }: DinoSceneProps) {
+  const phone = typeof window !== 'undefined' && window.innerWidth < 720
   return (
     <Canvas
-      className="hero-canvas"
+      className={`hero-canvas${ready ? ' is-ready' : ''}`}
       frameloop={active ? (animate ? 'always' : 'demand') : 'never'}
-      dpr={[1, 1.6]}
+      dpr={phone ? [1, 1.25] : [1, 2]}
       shadows={{ type: THREE.PCFShadowMap }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false }}
-      camera={{ fov: 42, near: 0.1, far: 140, position: [0, 2.7, 10.5] }}
-      onCreated={({ gl }) => {
-        gl.setClearColor(0x000000, 0)
+      gl={{
+        antialias: false,
+        alpha: false,
+        powerPreference: 'high-performance',
+        stencil: false,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.15,
       }}
+      camera={{ fov: 38, near: 0.2, far: 500, position: STATIONS[0].camera.position }}
     >
-      <fog attach="fog" args={['#0e1612', 14, 70]} />
-      <hemisphereLight args={['#7d93c4', '#3a2f1f', 1.5]} />
-      {/* warm bounce from the volcano side, so the dinosaur reads against the dark ground */}
-      <pointLight position={[-3, 4.5, 5]} color="#ffb060" intensity={28} distance={26} decay={1.7} />
-      {/* cool rim light from the moon side */}
-      <directionalLight position={[12, 9, -8]} intensity={1.1} color="#9fb4ff" />
-      <directionalLight
-        position={[-8, 14, 6]}
-        intensity={2.4}
-        color="#dfe6ff"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-14}
-        shadow-camera-right={14}
-        shadow-camera-top={14}
-        shadow-camera-bottom={-14}
-        shadow-camera-near={1}
-        shadow-camera-far={45}
-        shadow-bias={-0.0008}
-      />
-      <Stars radius={90} depth={30} count={1800} factor={3.2} saturation={0} fade speed={animate ? 0.6 : 0} />
-      <Moon />
-      <Terrain />
-      <Pond />
-      <Conifers />
-      <Palms />
-      <Ferns />
-      <Rocks />
-      <Bones />
-      <Volcano animate={animate} />
-      <Sauropod animate={animate} />
-      <Pterosaurs animate={animate} />
-      <Fireflies animate={animate} />
-      <Dino animate={animate} />
-      <CameraRig animate={animate} />
+      <Suspense fallback={null}>
+        {/* the sky photo lights everything and is projected onto a far ground dome */}
+        <Environment files={HDRI} environmentIntensity={1.05} />
+        <Sky file={HDRI} height={14} radius={150} scale={240} />
+        <Sun />
+        <Fill />
+        <Ground />
+        <Plants />
+        <Cast animate={animate} />
+        <Pteranodons animate={animate} />
+        <Effects />
+      </Suspense>
+      <fogExp2 attach="fog" args={['#cdb493', 0.0045]} />
+      <CameraRig animate={animate} explore={explore} station={station} />
     </Canvas>
   )
 }
