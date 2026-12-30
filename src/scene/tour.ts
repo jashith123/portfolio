@@ -25,6 +25,8 @@ export interface Station {
   projectId: string | null
   animal: Animal['id'] | null
   camera: { position: Vec3; look: Vec3 }
+  /** framing used on narrow (portrait) screens, where the card sits under the animal */
+  narrow?: { position: Vec3; look: Vec3 }
   /** metres the camera slowly pushes in while the station is open */
   dolly: number
   /** which side of the screen the project card sits on */
@@ -85,8 +87,12 @@ export const STATIONS: Station[] = [
     id: 'overview',
     projectId: null,
     animal: null,
-    camera: { position: [0, 2.6, 16], look: [1.5, 3.2, -2] },
-    dolly: 0.8,
+    // on the T. rex's own axis about five metres from the snout, just below its eye line, and
+    // slid sideways so the head sits in the right half of the screen clear of the hero text
+    camera: { position: [0.9, 4.3, 2.2], look: [4.15, 5.0, -2.1] },
+    // portrait: straight down the axis, head in the upper half above the text
+    narrow: { position: [1.4, 4.0, 3.2], look: [5.0, 4.4, -1.6] },
+    dolly: 0.6,
     side: 'left',
   },
   {

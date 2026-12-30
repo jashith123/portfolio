@@ -137,8 +137,14 @@ export function CameraRig({ animate, station, explore }: Props) {
     if (enteredAt.current < 0) enteredAt.current = now
     const t = animate ? now - enteredAt.current : 0
 
+    // blend to the portrait framing as the screen narrows (n is 0 wide, 1 portrait)
+    const framing = st.narrow && n > 0 ? st.narrow : st.camera
     targetPos.set(...st.camera.position)
     targetLook.set(...st.camera.look)
+    if (framing !== st.camera) {
+      targetPos.lerp(new THREE.Vector3(...framing.position), n)
+      targetLook.lerp(new THREE.Vector3(...framing.look), n)
+    }
     dir.subVectors(targetLook, targetPos).normalize()
     side.crossVectors(dir, UP).normalize()
     // the slow push-in, and a hand-held few centimetres of drift

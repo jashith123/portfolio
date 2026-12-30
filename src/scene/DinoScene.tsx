@@ -29,6 +29,8 @@ export interface DinoSceneProps {
 }
 
 export const HDRI = '/hdri/lush_dirt_path_2k.hdr'
+/** the same panorama as a sharp 8K photo for the visible background */
+export const SKY_PHOTO = '/hdri/lush_dirt_path_8k.jpg'
 
 /** Sun breaking through the canopy from behind-left: rim light and long shadows towards the camera. */
 function Sun() {
@@ -53,7 +55,13 @@ function Sun() {
 
 /** Soft green-tinted fill from the camera side, like bounce off the foliage. */
 function Fill() {
-  return <directionalLight position={[18, 10, 30]} intensity={0.7} color="#dfe8d0" />
+  return (
+    <>
+      <directionalLight position={[18, 10, 30]} intensity={0.7} color="#dfe8d0" />
+      {/* soft front light so the T. rex face reads on the landing view (sun is behind it) */}
+      <directionalLight position={[-6, 9, 14]} intensity={0.9} color="#ffe9d2" />
+    </>
+  )
 }
 
 /**
@@ -81,7 +89,7 @@ export default function DinoScene({ animate, active, ready, explore, station, on
       <Suspense fallback={null}>
         {/* the sky photo lights everything and is projected onto a far ground dome */}
         <Environment files={HDRI} environmentIntensity={1.0} />
-        <Sky file={HDRI} height={7} radius={60} scale={140} />
+        <Sky file={SKY_PHOTO} height={7} radius={60} scale={140} />
         <Sun />
         <Fill />
         <Ground />

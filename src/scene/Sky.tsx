@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import { useLoader } from '@react-three/fiber'
-import { RGBELoader } from 'three-stdlib'
+import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 
 /**
@@ -22,6 +21,7 @@ const fragmentShader = /* glsl */ `
   uniform float radius;
   uniform float height;
   uniform sampler2D map;
+  uniform float gain;
   #include <common>
 
   float diskIntersectWithBackFaceCulling(vec3 ro, vec3 rd, vec3 c, vec3 n, float r) {
@@ -58,7 +58,7 @@ const fragmentShader = /* glsl */ `
   void main() {
     vec3 direction = normalize(project());
     vec2 uv = equirectUv(direction);
-    vec3 outcolor = texture2D(map, uv).rgb;
+    vec3 outcolor = texture2D(map, uv).rgb * gain;
     gl_FragColor = vec4(outcolor, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -66,7 +66,10 @@ const fragmentShader = /* glsl */ `
 `
 
 interface Props {
+  /** equirectangular photo: a tonemapped 8K JPG (sharp) rather than the 2K HDR used for lighting */
   file: string
+  /** brightness multiplier applied before tone mapping */
+  gain?: number
   /** camera height the photo was taken at, in scene metres */
   height?: number
   /** radius of the flattened floor */
@@ -75,18 +78,21 @@ interface Props {
   scale?: number
 }
 
-export function Sky({ file, height = 14, radius = 150, scale = 240 }: Props) {
-  const tex = useLoader(RGBELoader, file)
+export function Sky({ file, gain = 1.15, height = 14, radius = 150, scale = 240 }: Props) {
+  const tex = useTexture(file)
   const material = useMemo(() => {
     tex.mapping = THREE.EquirectangularReflectionMapping
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    tex.needsUpdate = true
     return new THREE.ShaderMaterial({
-      uniforms: { map: { value: tex }, height: { value: height }, radius: { value: radius } },
+      uniforms: { map: { value: tex }, gain: { value: gain }, height: { value: height }, radius: { value: radius } },
       vertexShader,
       fragmentShader,
       side: THREE.DoubleSide,
       depthWrite: false,
     })
-  }, [tex, height, radius])
+  }, [tex, gain, height, radius])
   return (
     <mesh material={material} scale={scale} renderOrder={-1} frustumCulled={false}>
       <icosahedronGeometry args={[1, 16]} />

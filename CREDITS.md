@@ -18,7 +18,7 @@ Grab3D states that its models start as AI-generated drafts corrected by hand in 
 
 ## Sky and ground
 
-- `public/hdri/lush_dirt_path_2k.hdr`: "Lush Dirt Path" HDRI, Poly Haven, CC0 (jungle clearing used as sky, background and light).
+- `public/hdri/lush_dirt_path_2k.hdr`, `lush_dirt_path_8k.jpg`, `lush_dirt_path_4k.jpg`: "Lush Dirt Path" HDRI and its tonemapped panorama, Poly Haven, CC0 (the HDR lights the scene, the JPG is the visible sky and ground).
 - `public/textures/sand_*.webp`: "Sandy Gravel 02" texture set, Poly Haven, CC0 (resized to WebP).
 
 ## Code and fonts

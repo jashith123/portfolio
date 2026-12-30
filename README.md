@@ -40,8 +40,11 @@ section; the rest go in the grid. `era` and `dino` are just decorative labels.
 
 `src/scene/` is the 3D hero:
 
-- `Sky.tsx` projects a Poly Haven jungle HDRI (`public/hdri/`) onto a dome with a flattened floor,
-  so the photo's own clearing sits under the animals; the same HDRI lights everything (`Environment`).
+- `Sky.tsx` projects an 8K photo of a Poly Haven jungle clearing (`public/hdri/lush_dirt_path_8k.jpg`)
+  onto a dome with a flattened floor, so the photo's own clearing sits under the animals and stays
+  sharp; the 2K HDR of the same spot lights everything (`Environment`).
+- The landing view sits on the T. rex's own axis, a few metres from its snout with the head on the
+  right half of the screen (portrait screens get their own framing via `Station.narrow`).
 - `Ground.tsx` is a scanned sandy-gravel plane that receives the shadows; `Plants.tsx` scatters
   scanned ferns and shrubs, keeping clear of the animals and camera spots.
 - `Cast.tsx` loads the four Grab3D dinosaurs (`public/models/`, Draco-compressed with WebP
@@ -54,7 +57,7 @@ section; the rest go in the grid. `era` and `dino` are just decorative labels.
   and hands over to OrbitControls in explore mode (drag, scroll, W A S D, Esc).
 - `Effects.tsx` is the film finish: depth of field focused on the current station, bloom, ACES
   tone mapping, grain, vignette, SMAA.
-- Assets total about 25 MB on first load; a progress bar shows in the corner and the canvas
+- Assets total about 40 MB on first load (4K skin textures, 8K sky); a progress bar shows in the corner and the canvas
   fades in over the CSS/SVG still once everything is in. Sources and licences: `CREDITS.md`.
   Raw downloads live in `assets-src/` (not committed); `npx gltf-transform optimize` produced
   the files in `public/models/`.
